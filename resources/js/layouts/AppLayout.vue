@@ -3,6 +3,7 @@ import { Head, Link, usePage } from '@inertiajs/vue3'
 import type { SharedProps } from 'mimarjs/client'
 import { routes } from 'app/generated/routes'
 import Logo from 'app/resources/js/components/Logo.vue'
+import TeamSwitcher from 'app/resources/js/components/TeamSwitcher.vue' // @teams
 
 /** The pages of a signed-in user: a bar at the top, the page below. */
 defineProps<{ title: string }>()
@@ -23,7 +24,16 @@ const link =
                 </Link>
                 <Link :href="routes.dashboard.show()" :class="link">Dashboard</Link>
                 <Link :href="routes.settings.profile.edit()" :class="link">Settings</Link>
+                <!-- @teams -->
+                <div class="ms-auto">
+                    <TeamSwitcher />
+                </div>
+                <span class="text-sm text-zinc-600 dark:text-zinc-400">{{ page.props.auth.user?.name }}</span>
+                <!-- @else -->
+                <!--
                 <span class="ms-auto text-sm text-zinc-600 dark:text-zinc-400">{{ page.props.auth.user?.name }}</span>
+                -->
+                <!-- @end -->
                 <Link :href="routes.auth.login.destroy()" as="button" :class="link">Sign out</Link>
             </nav>
         </header>

@@ -7,7 +7,12 @@ export default defineMigration(async () => {
         table.string('name')
         table.string('email').unique()
         table.timestamp('email_verified_at').nullable()
-        table.string('password')
+        // @social-login
+        // Null for a user who signed up through a social login provider, until they set one.
+        table.string('password').nullable()
+        // @else
+        // table.string('password')
+        // @end
         table.rememberToken()
         table.timestamps()
     })

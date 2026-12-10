@@ -9,6 +9,8 @@ defineProps<{ title: string }>()
 const sections = [
     { title: 'Profile', route: routes.settings.profile.edit },
     { title: 'Password', route: routes.settings.password.edit },
+    { title: 'Two-factor authentication', route: routes.settings.twoFactor.edit }, // @two-factor
+    { title: 'Teams', route: routes.settings.teams.index }, // @teams
 ]
 
 const page = usePage()

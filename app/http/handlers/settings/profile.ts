@@ -4,6 +4,7 @@ import { back, type HttpRequest } from 'mimarjs/http'
 import { inertia } from 'mimarjs/inertia'
 import { redirectRoute } from 'mimarjs/routing'
 import { authenticated, input, v, ValidationError } from 'mimarjs/validation'
+import { deleteOwnedTeams } from 'app/actions/teams' // @teams
 import * as emailVerification from 'app/http/handlers/auth/verification'
 import * as welcome from 'app/http/handlers/welcome'
 import { email } from 'app/http/inputs/email'
@@ -37,12 +38,23 @@ export async function update(request: HttpRequest) {
 
 /** Deletes the account, once its password is given, and signs out. */
 export async function destroy(request: HttpRequest) {
-    const form = await request.validate(DeleteAccount)
     const user = auth.userOrFail()
+    // @social-login
+    // A user who signed up through a social login provider, and has set no password, has none to give.
+    if (user.password !== null) await checkPassword(request, user)
+    // @else
+    // await checkPassword(request, user)
+    // @end
+    await auth.logout()
+    await deleteOwnedTeams(user) // @teams
+    await user.delete()
+    return redirectRoute(welcome.show)
+}
+
+/** The password given to delete the account must be the user's. */
+async function checkPassword(request: HttpRequest, user: User) {
+    const form = await request.validate(DeleteAccount)
     if (!(await hash.check(form.password, user.password))) {
         throw ValidationError.withMessages({ password: 'The password is incorrect.' })
     }
-    await auth.logout()
-    await user.delete()
-    return redirectRoute(welcome.show)
 }

@@ -51,7 +51,21 @@ const confirmDeletion = () => window.confirm('Delete your account? This cannot b
                 :on-before="confirmDeletion"
                 class="grid gap-5"
             >
+                <!-- @social-login -->
+                <TextField
+                    v-if="auth.hasPassword"
+                    label="Password"
+                    name="password"
+                    type="password"
+                    autocomplete="current-password"
+                    required
+                    :error="errors.password"
+                />
+                <!-- @else -->
+                <!--
                 <TextField label="Password" name="password" type="password" autocomplete="current-password" required :error="errors.password" />
+                -->
+                <!-- @end -->
                 <div>
                     <Button variant="danger" :disabled="processing">Delete the account</Button>
                 </div>

@@ -1,3 +1,5 @@
+import { now } from 'mimarjs' // @two-factor
+import { twoFactor } from 'mimarjs/auth' // @two-factor
 import { defineFactory } from 'mimarjs/factory'
 import { Password } from 'mimarjs/hash'
 import { User } from 'app/models/user'
@@ -12,3 +14,12 @@ export const users = defineFactory(User, (fake) => ({
 
 /** Users who have not verified their address yet. */
 export const unverified = users.state({ emailVerifiedAt: null })
+// @two-factor
+
+/** Users with two-factor authentication on. A test signs in with `twoFactor.code(user.twoFactorSecret!)`. */
+export const withTwoFactor = users.state(() => ({
+    twoFactorSecret: twoFactor.generateSecret(),
+    twoFactorRecoveryCodes: twoFactor.recoveryCodes(),
+    twoFactorConfirmedAt: now(),
+}))
+// @end

@@ -12,6 +12,11 @@ export const test = defineTests(app, {
         HASH_COST: 'low',
         SESSION_DRIVER: 'memory',
         INERTIA_SSR: 'false',
+        // @social-login
+        // One social login provider set up, so the sign-in pages show its button. socialite.fake() stands in for it.
+        GITHUB_CLIENT_ID: 'test-client-id',
+        GITHUB_CLIENT_SECRET: 'test-client-secret',
+        // @end
     },
     refreshDatabase: true,
     // Pages render without a Vite build: vite() writes no tags.
