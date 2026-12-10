@@ -4,6 +4,7 @@ import type { PageProps } from 'mimarjs/client'
 import { routes } from 'app/generated/routes'
 import type { create } from 'app/http/handlers/auth/login'
 import Button from 'app/resources/js/components/Button.vue'
+import SocialLogin from 'app/resources/js/components/SocialLogin.vue' // @social-login
 import Status from 'app/resources/js/components/Status.vue'
 import TextField from 'app/resources/js/components/TextField.vue'
 import TextLink from 'app/resources/js/components/TextLink.vue'
@@ -18,6 +19,9 @@ const { flash } = defineProps<{ flash: Props['flash'] }>()
         <div v-if="flash.status !== null" class="mb-5">
             <Status>{{ flash.status }}</Status>
         </div>
+        <!-- @social-login -->
+        <SocialLogin />
+        <!-- @end -->
         <Form v-slot="{ errors, processing }" :action="routes.auth.login.store()" :reset-on-error="['password']" class="grid gap-5">
             <TextField label="Email address" name="email" type="email" autocomplete="email" required autofocus :error="errors.email" />
             <TextField label="Password" name="password" type="password" autocomplete="current-password" required :error="errors.password">

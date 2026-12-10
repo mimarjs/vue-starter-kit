@@ -3,8 +3,10 @@ import type { HttpRequest } from 'mimarjs/http'
 import { inertia } from 'mimarjs/inertia'
 import { redirectRoute } from 'mimarjs/routing'
 import { anyone, input, v } from 'mimarjs/validation'
+import { createUser } from 'app/actions/create-user'
 import * as dashboard from 'app/http/handlers/dashboard'
 import { email } from 'app/http/inputs/email'
+import * as socialLogin from 'app/http/handlers/auth/social-login' // @social-login
 import { User } from 'app/models/user'
 import * as emailVerification from './verification.ts'
 
@@ -15,13 +17,17 @@ const Register = input({
 }).authorize(anyone)
 
 export function create(_request: HttpRequest) {
-    return inertia.render('Auth/Register')
+    // @social-login
+    return inertia.render('Auth/Register', { providers: socialLogin.providers() })
+    // @else
+    // return inertia.render('Auth/Register')
+    // @end
 }
 
 /** Creates the account, signs it in, and mails the link that verifies the address. */
 export async function store(request: HttpRequest) {
     const form = await request.validate(Register)
-    const user = await User.create({ name: form.name, email: form.email, password: form.password })
+    const user = await createUser({ name: form.name, email: form.email, password: form.password })
     await auth.login(user)
     await verification.send(user, emailVerification.update)
     return redirectRoute(dashboard.show)

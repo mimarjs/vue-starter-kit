@@ -5,8 +5,18 @@ export class User extends Model('users', {
     name: column.string(),
     email: column.string(),
     emailVerifiedAt: column.timestamp().nullable(),
-    password: column.password(),
+    // @social-login
+    password: column.password().nullable(),
+    // @else
+    // password: column.password(),
+    // @end
     rememberToken: column.string().nullable().hidden(),
+    currentTeamId: column.foreignId().nullable(), // @teams
+    // @two-factor
+    twoFactorSecret: column.encrypted().nullable(),
+    twoFactorRecoveryCodes: column.encrypted<string[]>().nullable(),
+    twoFactorConfirmedAt: column.timestamp().nullable(),
+    // @end
     ...column.timestamps(),
 }) {
     hasVerifiedEmail(): boolean {

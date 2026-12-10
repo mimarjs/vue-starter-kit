@@ -1,0 +1,41 @@
+{
+    "options": {
+        "two-factor": [
+            "app/http/handlers/auth/confirm-password.ts",
+            "app/http/handlers/auth/two-factor-challenge.ts",
+            "app/http/handlers/settings/two-factor.ts",
+            "database/migrations/2026_01_01_000003_add_two_factor_columns_to_users_table.ts",
+            "resources/js/pages/Auth/ConfirmPassword.vue",
+            "resources/js/pages/Auth/TwoFactorChallenge.vue",
+            "resources/js/pages/Settings/TwoFactor.vue",
+            "tests/feature/auth/two-factor-challenge.test.ts",
+            "tests/feature/settings/two-factor.test.ts"
+        ],
+        "teams": [
+            "app/actions/teams.ts",
+            "app/http/handlers/current-team.ts",
+            "app/http/handlers/settings/team-invitations.ts",
+            "app/http/handlers/settings/team-members.ts",
+            "app/http/handlers/settings/teams.ts",
+            "app/mail/",
+            "app/models/membership.ts",
+            "app/models/team-invitation.ts",
+            "app/models/team.ts",
+            "app/policies/",
+            "database/migrations/2026_01_01_000005_create_teams_tables.ts",
+            "resources/js/components/TeamSwitcher.vue",
+            "resources/js/pages/Settings/Team.vue",
+            "resources/js/pages/Settings/Teams.vue",
+            "tests/feature/settings/team-invitations.test.ts",
+            "tests/feature/settings/teams.test.ts"
+        ],
+        "social-login": [
+            "app/http/handlers/auth/social-login.ts",
+            "app/models/social-account.ts",
+            "database/migrations/2026_01_01_000004_create_social_accounts_table.ts",
+            "resources/js/components/SocialLogin.vue",
+            "resources/js/pages/Settings/SetPassword.vue",
+            "tests/feature/auth/social-login.test.ts"
+        ]
+    }
+}

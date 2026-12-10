@@ -17,21 +17,24 @@ defaults:
         shell: bash
 
 jobs:
-    # A change that spans repositories is checked against the framework's branch of the same name, when there is one,
-    # and against its main otherwise.
+    # A change that spans repositories is checked against the framework's and the installer's branches of the same name,
+    # when there are, and against their main otherwise.
     refs:
-        name: Branch of the framework
+        name: Branches of the framework and the installer
         runs-on: ubuntu-latest
         outputs:
             framework: ${{ steps.refs.outputs.framework }}
+            installer: ${{ steps.refs.outputs.installer }}
         steps:
             - id: refs
               env:
                   BRANCH: ${{ github.head_ref || github.ref_name }}
               run: |
-                  if git ls-remote --exit-code --heads https://github.com/mimarjs/framework "$BRANCH" > /dev/null; then
-                      echo "framework=$BRANCH" >> "$GITHUB_OUTPUT"
-                  fi
+                  for repo in framework installer; do
+                      if git ls-remote --exit-code --heads "https://github.com/mimarjs/$repo" "$BRANCH" > /dev/null; then
+                          echo "$repo=$BRANCH" >> "$GITHUB_OUTPUT"
+                      fi
+                  done
 
     check:
         name: Check and test (${{ matrix.os }})
@@ -96,6 +99,56 @@ jobs:
               working-directory: app
             - run: npm audit --audit-level=moderate
               working-directory: app
+
+    # A starter kit holds every option (teams, two-factor authentication, social login), and create-mimar takes out the
+    # ones a new application leaves out. With none of them, and with each alone, the application create-mimar makes from
+    # this commit, the installer and the framework passes its checks, its tests and its build. The base application has
+    # no options.
+    options:
+        name: Options (${{ matrix.options || 'none' }})
+        needs: refs
+        if: github.event.repository.name != 'mimar'
+        runs-on: ubuntu-latest
+        strategy:
+            fail-fast: false
+            matrix:
+                options: ["", --teams, --two-factor, --social]
+        steps:
+            - uses: actions/checkout@v5
+              with:
+                  path: kit
+            - uses: actions/checkout@v5
+              with:
+                  repository: mimarjs/framework
+                  ref: ${{ needs.refs.outputs.framework }}
+                  path: framework
+            - uses: actions/checkout@v5
+              with:
+                  repository: mimarjs/installer
+                  ref: ${{ needs.refs.outputs.installer }}
+                  path: installer
+            - uses: pnpm/action-setup@v4
+              with:
+                  package_json_file: framework/package.json
+            - uses: actions/setup-node@v5
+              with:
+                  node-version: "26.x"
+                  check-latest: true
+            - name: Pack the framework and the installer, and archive the kit as GitHub serves a release
+              run: |
+                  (cd framework && pnpm install --frozen-lockfile && pnpm build && pnpm pack --pack-destination ..)
+                  (cd installer && pnpm install --frozen-lockfile && pnpm pack --pack-destination ..)
+                  git -C kit archive --prefix=mimar/ --output ../starter.tar.gz HEAD
+            - name: Create the application, as create-mimar does
+              env:
+                  KIT: ${{ github.event.repository.name }}
+              run: npm exec --yes --package="$PWD/$(ls create-mimar-*.tgz)" -- create-mimar my-app --starter "${KIT%-starter-kit}" ${{ matrix.options }} --from starter.tar.gz --mimar "$(ls mimarjs-*.tgz)" --no-interaction
+            - run: npm run check
+              working-directory: my-app
+            - run: npm test
+              working-directory: my-app
+            - run: npm run build
+              working-directory: my-app
 
     # The Dockerfile builds an image that serves: the job builds it with the framework packed from the same branch as
     # above, starts it with nothing but a key and a URL, and waits for the health route to answer.

@@ -2,6 +2,7 @@
 import { Form } from '@inertiajs/vue3'
 import { routes } from 'app/generated/routes'
 import Button from 'app/resources/js/components/Button.vue'
+import SocialLogin from 'app/resources/js/components/SocialLogin.vue' // @social-login
 import TextField from 'app/resources/js/components/TextField.vue'
 import TextLink from 'app/resources/js/components/TextLink.vue'
 import AuthLayout from 'app/resources/js/layouts/AuthLayout.vue'
@@ -9,6 +10,9 @@ import AuthLayout from 'app/resources/js/layouts/AuthLayout.vue'
 
 <template>
     <AuthLayout title="Create an account" description="Enter your details below to create your account.">
+        <!-- @social-login -->
+        <SocialLogin />
+        <!-- @end -->
         <Form
             v-slot="{ errors, processing }"
             :action="routes.auth.register.store()"

@@ -29,6 +29,22 @@ http://localhost:8000.
 
 An API for a mobile app or another client: `npx mimar install:api` adds bearer tokens, `routes/api.ts` under `/api`, and
 their tests.
+<!-- @teams -->
+
+Teams: each user has a personal team and can make more, invite people by email, and give members a role, owner, admin
+or member. `app/policies/team-policy.ts` says who may do what; the menu at the top switches teams.
+<!-- @end -->
+<!-- @two-factor -->
+
+Two-factor authentication: in the settings, a user turns it on with an authenticator app and keeps recovery codes, and
+signing in then asks for a code after the password.
+<!-- @end -->
+<!-- @social-login -->
+
+Social login: give a provider's client ID and secret in `.env` (`GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET`, and the
+same for Google, Microsoft, GitLab and the others in `config/services.ts`), and the sign-in and registration pages show
+"Continue with GitHub".
+<!-- @end -->
 
 The guides for the installed version of the framework are in `node_modules/mimarjs/docs`; `npx mimar docs` lists them.
 

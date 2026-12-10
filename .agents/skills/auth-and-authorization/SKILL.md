@@ -13,6 +13,15 @@ The guides: `authentication.md`, `authorization.md`, `passwords.md`, `verificati
 - `bootstrap/app.ts` signs users in with a session (`auth.session(User)`) and names the auth pages (`auth.pages({ login, home, verificationNotice })`), which is where `authenticate()`, `guest()` and `verified()` send people.
 - Registration, sign-in and sign-out, password reset and email verification are in `app/http/handlers/auth/`, with their pages in `resources/js/pages/Auth/` and tests in `tests/feature/auth/`. Profile, password and account deletion are in `app/http/handlers/settings/`. Change these files rather than writing a second flow.
 - `routes/web.ts` has three groups: `guest()` for signing up and in; `authenticate()` for any signed-in user (settings, verification); and inside it `verified()` for the rest of the application. Put new pages for signed-in users in the `verified()` group unless an unverified user must reach them.
+<!-- @two-factor -->
+- Two-factor authentication: `app/actions/sign-in.ts` sends a user who turned it on to `/two-factor-challenge` before `auth.login()`, and the challenge accepts a code from their authenticator app (`twoFactor.verify()`) or a recovery code (`twoFactor.redeemRecoveryCode()`). The settings page in `app/http/handlers/settings/two-factor.ts` is behind `confirmPassword()` from `mimarjs/auth`, which asks for the password again once `auth.passwordTimeout` has passed; put it on any other route that needs the password again. `POST /api/tokens` from `install:api` takes the password alone: with two-factor authentication on, ask there for a code too before giving a token.
+<!-- @end -->
+<!-- @teams -->
+- Teams: each user gets a personal team when they sign up (`app/actions/create-user.ts`) and works in one team at a time (`currentTeam(user)` in `app/actions/teams.ts`, kept in `users.current_team_id`). A member's role, `owner`, `admin` or `member`, is on `memberships`, and `TeamPolicy` (`app/policies/team-policy.ts`) says who may rename a team, invite, change roles, remove members and delete it. Give a team's records a `team_id`, load them through `currentTeam(user)`, and answer `denyAsNotFound()` in their policy when the user is not on the record's team.
+<!-- @end -->
+<!-- @social-login -->
+- Social login: `app/http/handlers/auth/social-login.ts` signs in with every provider that has a client ID in `.env` (`config/services.ts`), and keeps the accounts in `social_accounts`. A new account joins the user with its address only when both the provider and this application have verified it. A user who signed up with a provider has no password (`user.password` is `null`) until they set one in the settings, so check for one before asking for it. The guide: `socialite.md`.
+<!-- @end -->
 
 ## Authentication
 
