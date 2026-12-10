@@ -39,6 +39,7 @@ Mimar follows Laravel's design, but it is new, so **do not guess its API from La
 - Handlers stay thin: validate, authorize, do the work (a model call, or an action function), return a response.
 - Every input says who may send it: `.authorize(anyone)`, `.authorize(authenticated)`, or `.authorize(() => can(PostPolicy.create))`. A handler that loads a record calls `authorize(PostPolicy.update, post)` before it validates.
 - Services are bound in a provider and read with `resolve(Key)`.
+- Validation for the whole application is registered with `app.validation()` in the provider's `register()`: a rule several inputs share, messages in another language, and how strong a new password must be. A field that checks an existing password (sign-in, current password, account deletion) keeps `v.password().required().min(1)`, which the password defaults do not change.
 - Never read `process.env`: framework settings come from `.env`, your own from a section in `config/`.
 - Never use `Date`: use `now()`, `today()` and `Temporal`, so that tests control the clock.
 - Import the application's files as `app/…` without `.ts` (`app/models/post`). Pages and components are imported with their `.vue` (`app/resources/js/components/Logo.vue`). Pages import server code with `import type` only.
@@ -51,7 +52,7 @@ Load the skill under `.agents/skills/` for the area you work on:
 
 - `writing-mimar-apps`: finding the guides, where things go, resource handlers, actions, the container, configuration, mail, notifications, files, calls to other services, feature flags.
 - `database-and-models`: models, columns, relationships, queries, migrations, factories.
-- `validation-and-input`: inputs, rules, authorization of input, query strings, uploads.
+- `validation-and-input`: inputs, rules, authorization of input, query strings, uploads, named rules, messages in another language, password defaults.
 - `auth-and-authorization`: sessions, protected routes, policies, API tokens (`install:api`).
 - `queues-and-workflows`: jobs and workers, events and listeners, scheduled tasks, durable workflows, the cache and locks.
 - `testing-mimar-apps`: feature tests, factories, fakes, the checklist for each endpoint.
