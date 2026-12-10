@@ -1,9 +1,10 @@
-# Mimar React starter kit
+# Mimar Vue starter kit
 
-The application `npx create-mimar@latest my-app --starter react` makes: a [Mimar](https://github.com/mimarjs/framework)
-server with React pages through Inertia, sign-up and sign-in, password reset, email verification, and account settings.
-It is the base application, [mimarjs/mimar](https://github.com/mimarjs/mimar), plus those pages. Everything here is
-yours to change.
+The application `npx create-mimar@latest my-app --starter vue` makes: a [Mimar](https://github.com/mimarjs/framework)
+server with Vue pages through Inertia, sign-up and sign-in, password reset, email verification, and account settings. It
+is the base application, [mimarjs/mimar](https://github.com/mimarjs/mimar), plus those pages. The
+[React](https://github.com/mimarjs/react-starter-kit) and [Svelte](https://github.com/mimarjs/svelte-starter-kit) kits
+have the same server, with their own pages. Everything here is yours to change.
 
 ## Starting
 

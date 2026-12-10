@@ -17,7 +17,6 @@
     "javascript": {
         "formatter": {
             "quoteStyle": "single",
-            "jsxQuoteStyle": "double",
             "semicolons": "asNeeded",
             "trailingCommas": "all",
             "arrowParentheses": "always"
@@ -28,6 +27,9 @@
             "indentWidth": 4
         }
     },
+    "html": {
+        "experimentalFullSupportEnabled": true
+    },
     "css": {
         "parser": {
             "tailwindDirectives": true
@@ -36,15 +38,19 @@
     "linter": {
         "enabled": true,
         "domains": {
-            "react": "recommended"
+            "vue": "recommended"
         },
         "rules": {
             "preset": "recommended",
+            "a11y": {
+                "noAutofocus": "off"
+            },
             "style": {
                 "noDefaultExport": "off",
                 "useImportType": "error",
                 "useNodejsImportProtocol": "error",
-                "noNonNullAssertion": "off"
+                "noNonNullAssertion": "off",
+                "useVueMultiWordComponentNames": "off"
             }
         }
     },
