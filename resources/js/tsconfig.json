@@ -1,12 +1,12 @@
 {
-    // The browser's code, as Vite bundles it. A page imports the type of its handler, so the server files it names are
-    // checked here too, and bootstrap/app.ts says what the signed-in user and the shared props are.
+    // The browser's code, as Vite bundles it, checked by vue-tsc with the pages. A page imports the type of its
+    // handler, so the server files it names are checked here too, and bootstrap/app.ts says what the signed-in user and
+    // the shared props are.
     "compilerOptions": {
         "target": "es2024",
         "lib": ["es2024", "esnext.temporal", "dom", "dom.iterable"],
         "module": "esnext",
         "moduleResolution": "bundler",
-        "jsx": "react-jsx",
         "strict": true,
         "exactOptionalPropertyTypes": true,
         "noUncheckedIndexedAccess": true,

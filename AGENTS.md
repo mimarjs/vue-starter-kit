@@ -1,6 +1,6 @@
 # Mimar application
 
-A [Mimar](https://github.com/mimarjs/framework) application: a TypeScript server on Node.js, with React pages through Inertia, Tailwind CSS 4 and server-side rendering.
+A [Mimar](https://github.com/mimarjs/framework) application: a TypeScript server on Node.js, with Vue pages through Inertia, Tailwind CSS 4 and server-side rendering.
 
 Mimar follows Laravel's design, but it is new, so **do not guess its API from Laravel PHP, AdonisJS, NestJS or Express.** The guides for the installed version are in `node_modules/mimarjs/docs/` (`npx mimar docs --path` prints the folder, `npx mimar docs <topic>` prints one guide). Read `documentation.md`, the index, then the guide for the feature, before you use an API this application does not already use.
 
@@ -20,7 +20,7 @@ Mimar follows Laravel's design, but it is new, so **do not guess its API from La
 | Services, startup checks | `app/providers/app-service-provider.ts`                                              |                                        |
 | Framework settings       | `.env`; defaults, and what a variable cannot hold, in `config/<section>.ts`          | `config:publish <section>`             |
 | Your own settings        | `config/services.ts`, or `config/<name>.ts`, with `defineConfig`                     |                                        |
-| Pages                    | `resources/js/pages/<Resource>/<Page>.tsx`                                           |                                        |
+| Pages                    | `resources/js/pages/<Resource>/<Page>.vue`                                           |                                        |
 | Components, layouts      | `resources/js/components/`, `resources/js/layouts/`                                  |                                        |
 | Tests                    | `tests/feature/<resource>.test.ts`, setup in `tests/setup.ts`                        | `make:test posts`                      |
 
@@ -41,7 +41,7 @@ Mimar follows Laravel's design, but it is new, so **do not guess its API from La
 - Services are bound in a provider and read with `resolve(Key)`.
 - Never read `process.env`: framework settings come from `.env`, your own from a section in `config/`.
 - Never use `Date`: use `now()`, `today()` and `Temporal`, so that tests control the clock.
-- Import the application's files as `app/…` without `.ts` (`app/models/post`). Pages and components are imported with their `.tsx` (`app/resources/js/components/logo.tsx`). Pages import server code with `import type` only.
+- Import the application's files as `app/…` without `.ts` (`app/models/post`). Pages and components are imported with their `.vue` (`app/resources/js/components/Logo.vue`). Pages import server code with `import type` only.
 - Links come from handlers, never from written paths: `route(posts.show, { post })` or `redirectRoute(…)` on the server; `routes.posts.show({ post: post.id })` from `app/generated/routes` in pages.
 - Write few comments: only a non-obvious _why_.
 

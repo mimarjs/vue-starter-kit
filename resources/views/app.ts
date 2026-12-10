@@ -1,7 +1,7 @@
 // The HTML document of a first visit: the page's head tags, the assets, and the page itself.
 import type { RootView } from 'mimarjs/inertia'
 import { type Html, html } from 'mimarjs/view'
-import { vite, viteReactRefresh } from 'mimarjs/vite'
+import { vite } from 'mimarjs/vite'
 
 export default function app({ head, body }: RootView): Html {
     return html`<!doctype html>
@@ -11,8 +11,7 @@ export default function app({ head, body }: RootView): Html {
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <link rel="icon" href="/favicon.svg" type="image/svg+xml">
         ${head}
-        ${viteReactRefresh()}
-        ${vite('resources/css/app.css', 'resources/js/app.tsx')}
+        ${vite('resources/css/app.css', 'resources/js/app.ts')}
     </head>
     <body class="antialiased">
         ${body}

@@ -1,14 +1,15 @@
 import tailwindcss from '@tailwindcss/vite'
-import react from '@vitejs/plugin-react'
+import vue from '@vitejs/plugin-vue'
 import laravel from 'laravel-vite-plugin'
 import mimar from 'mimarjs/vite'
 import { defineConfig } from 'vite'
 
 export default defineConfig({
     plugins: [
-        laravel({ input: ['resources/css/app.css', 'resources/js/app.tsx'], ssr: 'resources/js/ssr.tsx' }),
+        laravel({ input: ['resources/css/app.css', 'resources/js/app.ts'], ssr: 'resources/js/ssr.ts' }),
         mimar(),
-        react(),
+        // Asset URLs in templates stay as written, for Vite to resolve, instead of being made relative to the page.
+        vue({ template: { transformAssetUrls: { base: null, includeAbsolute: false } } }),
         tailwindcss(),
     ],
 })

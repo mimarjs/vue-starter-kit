@@ -1,11 +1,11 @@
-// The page components, by the name a handler renders: inertia.render('Auth/Login') is pages/Auth/Login.tsx.
-import type { ResolvedComponent } from '@inertiajs/react'
+// The page components, by the name a handler renders: inertia.render('Auth/Login') is pages/Auth/Login.vue.
+import type { DefineComponent } from 'vue'
 
-const pages = import.meta.glob<{ default: ResolvedComponent }>('./pages/**/*.tsx', { eager: true })
+const pages = import.meta.glob<{ default: DefineComponent }>('./pages/**/*.vue', { eager: true })
 
-export function page(name: string): { default: ResolvedComponent } {
-    const found = pages[`./pages/${name}.tsx`]
-    if (found === undefined) throw new Error(`There is no page ${name}: add resources/js/pages/${name}.tsx.`)
+export function page(name: string): { default: DefineComponent } {
+    const found = pages[`./pages/${name}.vue`]
+    if (found === undefined) throw new Error(`There is no page ${name}: add resources/js/pages/${name}.vue.`)
     return found
 }
 
