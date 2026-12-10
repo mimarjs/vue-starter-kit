@@ -92,9 +92,7 @@ export const AppServiceProvider = defineProvider({
                 passes: (value) => /^[A-Z]{2}[0-9A-Z]{8,12}$/.test(value),
             })
             .messages('fr', { vatNumber: 'Le champ :attribute doit être un numéro de TVA.' })
-            .passwords(() =>
-                app.config.app.environment === 'production' ? v.password().min(12).mixedCase().numbers() : v.password(),
-            )
+            .passwords(() => (app.config.app.environment === 'production' ? v.password().min(12).mixedCase().numbers() : v.password()))
     },
 })
 
