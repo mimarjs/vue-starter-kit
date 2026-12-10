@@ -3,7 +3,7 @@ import { back, type HttpRequest } from 'mimarjs/http'
 import { inertia } from 'mimarjs/inertia'
 import { redirectRoute } from 'mimarjs/routing'
 import { authenticated, input, v } from 'mimarjs/validation'
-import { createTeam, roleOn, teamsOf } from 'app/actions/teams'
+import { createTeam, roleOn } from 'app/actions/teams'
 import { Membership } from 'app/models/membership'
 import { Team } from 'app/models/team'
 import { TeamInvitation } from 'app/models/team-invitation'
@@ -11,9 +11,9 @@ import { TeamPolicy } from 'app/policies/team-policy'
 
 const TeamName = input({ name: v.string().required().max(255) }).authorize(authenticated)
 
-/** The user's teams, and the form that makes a new one. */
-export async function index(_request: HttpRequest) {
-    return inertia.render('Settings/Teams', { teams: await teamsOf(auth.userOrFail()) })
+/** The user's teams, which every page has in the shared `teams` prop, and the form that makes a new one. */
+export function index(_request: HttpRequest) {
+    return inertia.render('Settings/Teams')
 }
 
 /** Makes a team that the user owns, and switches to it. */

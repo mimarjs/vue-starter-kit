@@ -87,13 +87,13 @@ const confirmDeletion = () => window.confirm(`Delete ${team.name}? This cannot b
                     class="grid gap-5"
                 >
                     <TextField label="Email address" name="email" type="email" required :error="errors.email" />
-                    <label class="grid gap-1.5 text-sm font-medium">
-                        Role
-                        <select name="role" :class="select">
+                    <div class="grid gap-1.5">
+                        <label for="role" class="text-sm font-medium">Role</label>
+                        <select id="role" name="role" :class="select">
                             <option value="member" selected>Member</option>
                             <option value="admin">Admin</option>
                         </select>
-                    </label>
+                    </div>
                     <div>
                         <Button :disabled="processing">Invite</Button>
                     </div>

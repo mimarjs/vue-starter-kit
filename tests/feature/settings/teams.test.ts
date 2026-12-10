@@ -42,7 +42,7 @@ test('a user makes a team, works in it, and switches back to another of theirs',
     const team = await Team.query().where('name', 'Engines').firstOrFail()
     made.assertRedirect(`/settings/teams/${team.id}`).assertFlash('status', 'Engines is made, and you are working in it.')
     ;(await client.get('/settings/teams')).assertInertia('Settings/Teams', (page) =>
-        page.where('teams', [
+        page.where('teams.all', [
             { id: personal.id, name: 'Ada’s Team', personal: true, role: 'owner' },
             { id: team.id, name: 'Engines', personal: false, role: 'owner' },
         ]),

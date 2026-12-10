@@ -21,7 +21,7 @@ const roleNames = { owner: 'Owner', admin: 'Admin', member: 'Member' }
             <div class="grid gap-5">
                 <Status v-if="flash.status !== null">{{ flash.status }}</Status>
                 <ul class="divide-y divide-zinc-200 dark:divide-zinc-800">
-                    <li v-for="team in teams" :key="team.id" class="flex items-center justify-between gap-4 py-3">
+                    <li v-for="team in teams!.all" :key="team.id" class="flex items-center justify-between gap-4 py-3">
                         <Link :href="routes.settings.teams.show({ team: team.id })" class="font-medium underline-offset-4 hover:underline">
                             {{ team.name }}
                         </Link>
