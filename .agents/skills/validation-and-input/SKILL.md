@@ -1,7 +1,7 @@
 ---
 
 name: validation-and-input
-description: Validates forms, JSON bodies, query strings and uploads in a Mimar application, and says who may send each input. Use when defining inputs, reading request data, handling PATCH updates, or writing custom rules.
+description: Validates forms, JSON bodies, query strings and uploads in a Mimar application, and says who may send each input. Use when defining inputs, reading request data, handling PATCH updates, writing custom rules, translating validation messages or setting how strong passwords must be.
 ---
 
 # Validation and input
@@ -58,12 +58,48 @@ export async function update(request: HttpRequest<{ post: string }>) {
 | `v.date()`, `v.instant()`          | A `Temporal.PlainDate` from `2026-06-01` (what `<input type="date">` sends), a `Temporal.Instant` from `2026-06-01T09:30:00Z`; `after`, `before`, `past`, `future`                                         |
 | `v.enum(['draft', 'published'])`   | The union of the values                                                                                                                                                                                    |
 | `v.array(rule)`, `v.object(shape)` | Nested input; `min`, `max`, `distinct` on arrays                                                                                                                                                           |
-| `v.password()`                     | A `Password` that cannot be logged; at least 8 characters. `.min(1)` for a sign-in form                                                                                                                    |
+| `v.password()`                     | A `Password` that cannot be logged; at least 8 characters, or the password defaults below. `.min(1)` for a sign-in form                                                                                    |
 | `v.file()`                         | An upload: `maxSize`, `mimes`, `image` (`uploads.md`)                                                                                                                                                      |
 
-On every rule: `required`, `sometimes`, `requiredIf`, `check(fn)` (return a message to fail; may be async), `message({ max: '…' })`, `label('e-mail address')`. Rules across fields: `input({ … }).refine((values) => … ? { endsAt: 'The end comes after the start.' } : undefined)`.
+On every rule: `required`, `sometimes`, `requiredIf`, `check(fn)` (return a message to fail; may be async), `rule('vatNumber')` (a named rule, below), `message({ max: '…' })`, `label('e-mail address')`. Rules across fields: `input({ … }).refine((values) => … ? { endsAt: 'The end comes after the start.' } : undefined)`.
 
 A check made by hand fails the same way: `throw ValidationError.withMessages({ email: 'These credentials do not match our records.' })` (from `mimarjs/validation`).
+
+## Named rules, other languages, password defaults
+
+Validation for the whole application is registered with `app.validation()` in `register(app)` of `app/providers/app-service-provider.ts`, never in a handler: a registration after anything has been validated throws. A package registers its rules and messages the same way in its own provider; `AppServiceProvider` is listed last in `withProviders`, so what it registers replaces a package's.
+
+- **A named rule** is for a check several inputs share, or one whose message must change by field or by language. Declare its name and the type it checks, register it, and use it with `rule(name)`; the declaration is what lets `rule('vatNumber')` compile, and only on a rule of that type. A check that one form needs stays `check(fn)`, whose message is fixed where it is written.
+- **Messages in another language**: `app.validation().messages('fr', { required: 'Le champ :attribute est obligatoire.' })`, used when `APP_LOCALE=fr`. The keys are rule names (`min.string`, `max.array` for the size rules) and `summary`, `summaryPlural` and `unauthorized`. A key the language lacks stays English. Labels are not translated: give a field a `label()` in the application's language.
+- **Password defaults** set how strong a new password must be: every `v.password()` that does not set its own strength checks them instead of 8 characters, so registration, password reset and change-password forms follow. A sign-in, current-password or delete-account field keeps `v.password().required().min(1)`: setting its own `min` is what keeps it from the defaults, so passwords chosen under older rules still sign in. Never remove that `.min(1)`.
+
+```ts
+import { defineProvider } from 'mimarjs'
+import { v } from 'mimarjs/validation'
+
+declare module 'mimarjs/validation' {
+    interface CustomRules {
+        vatNumber: string
+    }
+}
+
+export const AppServiceProvider = defineProvider({
+    name: 'app',
+    register(app) {
+        app.validation()
+            .rule('vatNumber', {
+                message: 'The :attribute field must be a VAT number.',
+                passes: (value) => /^[A-Z]{2}[0-9A-Z]{8,12}$/.test(value),
+            })
+            .messages('fr', { vatNumber: 'Le champ :attribute doit être un numéro de TVA.' })
+            .passwords(() =>
+                app.config.app.environment === 'production' ? v.password().min(12).mixedCase().numbers() : v.password(),
+            )
+    },
+})
+
+// In an input: vat: v.string().required().rule('vatNumber')
+```
 
 ## Query strings
 
